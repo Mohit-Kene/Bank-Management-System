@@ -24,6 +24,10 @@ public class AccountManager {
         scanner.nextLine();
         System.out.println("Enter Security pin : ");
         String security_Pin = scanner.nextLine();
+        if (amount <= 0) {
+            System.out.println("Invalid Amount!");
+            return;
+        }
 
         try {
             connection.setAutoCommit(false);
@@ -68,7 +72,10 @@ public class AccountManager {
         scanner.nextLine();
         System.out.println("Enter Security pin : ");
         String security_Pin = scanner.nextLine();
-
+        if (amount <= 0) {
+            System.out.println("Invalid Amount!");
+            return;
+        }
         try {
             connection.setAutoCommit(false);
             if (account_number!= 0) {
@@ -116,6 +123,10 @@ public class AccountManager {
         scanner.nextLine();
         System.out.println("Enter Security pin : ");
         String security_Pin = scanner.nextLine();
+        if (amount <= 0 || receiver_account_number <= 0) {
+            System.out.println("Invalid Amount!");
+            return;
+        }
 
         try {
             connection.setAutoCommit(false);
