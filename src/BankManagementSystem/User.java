@@ -52,7 +52,7 @@ public class User {
         System.out.println("Enter password : ");
         String password = scanner.nextLine();
 
-        String login_query = "SHOW * FROM user WHERE email= ? AND password = ?";
+        String login_query = "SELECT * FROM user WHERE email= ? AND password = ?";
         try{
             PreparedStatement preparedStatement = connection.prepareStatement(login_query);
 

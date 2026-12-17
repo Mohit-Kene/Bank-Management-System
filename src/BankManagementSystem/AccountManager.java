@@ -21,6 +21,7 @@ public class AccountManager {
         scanner.nextLine();
         System.out.println("Enter Amount ");
         Double amount = scanner.nextDouble();
+        scanner.nextLine();
         System.out.println("Enter Security pin : ");
         String security_Pin = scanner.nextLine();
 
@@ -35,7 +36,7 @@ public class AccountManager {
                 if (resultset.next()) {
                     Double current_balance = resultset.getDouble("balance");
 
-                    String creadit_Query = "UPDATE accounts SET balance = + ? WHERE account_number = ?";
+                    String creadit_Query = "UPDATE accounts SET balance = balance + ? WHERE account_number = ?";
                     PreparedStatement preparedStatement_c = connection.prepareStatement(creadit_Query);
                     preparedStatement_c.setLong(2, account_number);
                     preparedStatement_c.setDouble(1, amount);
@@ -64,6 +65,7 @@ public class AccountManager {
         scanner.nextLine();
         System.out.println("Enter Amount ");
         Double amount = scanner.nextDouble();
+        scanner.nextLine();
         System.out.println("Enter Security pin : ");
         String security_Pin = scanner.nextLine();
 
@@ -78,7 +80,7 @@ public class AccountManager {
                 if (resultset.next()) {
                     Double current_balance = resultset.getDouble("balance");
                     if (amount <= current_balance) {
-                        String debit_Query = "UPDATE accounts SET balance = - ? WHERE account_number = ?";
+                        String debit_Query = "UPDATE accounts SET balance = balance - ? WHERE account_number = ?";
                         PreparedStatement preparedStatement_d = connection.prepareStatement(debit_Query);
                         preparedStatement_d.setLong(2, account_number);
                         preparedStatement_d.setDouble(1, amount);
@@ -111,6 +113,7 @@ public class AccountManager {
         long receiver_account_number = scanner.nextLong();
         System.out.println("Enter Amount ");
         Double amount = scanner.nextDouble();
+        scanner.nextLine();
         System.out.println("Enter Security pin : ");
         String security_Pin = scanner.nextLine();
 
@@ -126,8 +129,8 @@ public class AccountManager {
                 if (resultset.next()) {
                     Double current_balance = resultset.getDouble("balance");
                     if (amount <= current_balance) {
-                        String debit_Query = "UPDATE accounts SET balance = - ? WHERE account_number = ?";
-                        String creadit_Query = "UPDATE accounts SET balance = + ? WHERE account_number = ?";
+                        String debit_Query = "UPDATE accounts SET balance = balance - ? WHERE account_number = ?";
+                        String creadit_Query = "UPDATE accounts SET balance = balance + ? WHERE account_number = ?";
                         PreparedStatement debit_preparedStatement = connection.prepareStatement(debit_Query);
                         PreparedStatement creadit_preparedStatement = connection.prepareStatement(creadit_Query);
                         debit_preparedStatement.setDouble(1, amount);

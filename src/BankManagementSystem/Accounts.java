@@ -25,6 +25,7 @@ public class Accounts {
         String fullname = scanner.nextLine();
         System.out.println("Enter initial amount : ");
         double balance = scanner.nextDouble();
+        scanner.nextLine();
         System.out.println("Enter security Pin : ");
         String security_pin = scanner.nextLine();
 

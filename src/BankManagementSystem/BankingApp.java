@@ -16,7 +16,7 @@ class BankingApp {
 
         private static final String username = "root";
 
-        private static final String password = "mohit20066@23";
+        private static final String password = "mohit2006@23";
 
         public static void main(String[] args)throws SQLException, ClassNotFoundException {
                 try {
@@ -42,6 +42,7 @@ class BankingApp {
                                 System.out.println("3.Exit");
                                 System.out.println("Enter your Choise : " );
                                 int Choise1 = scanner.nextInt();
+
                                 switch(Choise1){
                                         case 1:
                                                 user.register();
@@ -96,8 +97,8 @@ class BankingApp {
                                                         }
                                                 }
                                         case 3:
-                                                System.out.println("THANK YOU USING BANKING SYSTEM");
-                                                System.out.println("EXITING SYSTEM!");
+                                                System.out.println("** THANK YOU FOR USING BANKING SYSTEM **");
+                                                System.out.println(" EXITING SYSTEM!...");
                                                 return;
                                     default:
                                             System.out.println("Inter Valid Choice");
