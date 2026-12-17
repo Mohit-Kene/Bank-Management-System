@@ -30,7 +30,7 @@ public class Accounts {
         String security_pin = scanner.nextLine();
 
         try{
-            long accountNumber = generate_account_number(email);
+            long accountNumber = generate_account_number();
             PreparedStatement preparedStatement = connection.prepareStatement(open_account_query);
             preparedStatement.setLong(1,accountNumber);
             preparedStatement.setString(2,fullname);
@@ -68,7 +68,7 @@ public class Accounts {
         throw new RuntimeException("account already exist");
     }
 
-    public long generate_account_number(String email){
+    public long generate_account_number(){
         String generate_account_number_query = "SELECT account_number FROM accounts ORDER BY account_number DESC LIMIT 1";
 
         try{
@@ -78,7 +78,7 @@ public class Accounts {
                 long last_accunt_number = resultSet.getLong("account_number");
                 return last_accunt_number + 1;
             }else {
-                return 1000100;
+                return 10000100;
             }
         } catch (SQLException e) {
             e.printStackTrace();
