@@ -20,7 +20,7 @@ class BankingApp {
 
         public static void main(String[] args)throws SQLException, ClassNotFoundException {
                 try {
-                    Class.forName("com.mysql.cj.JDBC.Driver");
+                    Class.forName("com.mysql.cj.jdbc.Driver");
                 }catch (ClassNotFoundException e){
                         e.printStackTrace();
                 }
@@ -96,6 +96,7 @@ class BankingApp {
                                                                 }
                                                         }
                                                 }
+                                                break;
                                         case 3:
                                                 System.out.println("** THANK YOU FOR USING BANKING SYSTEM **");
                                                 System.out.println(" EXITING SYSTEM!...");
