@@ -10,17 +10,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Scanner;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.util.Properties;
 
-private static Properties loadDatabaseConfig() throws IOException{
-        Properties properties = new Properties();
-        try (FileInputStream fis = new FileInputStream("db.properties")){
-                properties.load(fis);
-        }
-        return properties;
-}
 
 class BankingApp {
 
@@ -28,10 +18,9 @@ class BankingApp {
 
         private static final String username = "root";
 
-        private static final String password = "mohit2006@23";
+        private static final String password = "****";
 
-        public static void main(String[] args)throws SQLException, ClassNotFoundException ,IOException{
-
+        public static void main(String[] args)throws SQLException, ClassNotFoundException {
                 try {
                     Class.forName("com.mysql.cj.jdbc.Driver");
                 }catch (ClassNotFoundException e){
@@ -39,13 +28,6 @@ class BankingApp {
                 }
 
                 try {
-                        //application will now read the credentials from db.properties
-                        Properties properties = loadDatabaseConfig();
-
-                        String url = properties.getProperty("db.url");
-                        String username = properties.getProperty("db.username");
-                        String password = properties.getProperty("db.password");
-
                         Connection connection = DriverManager.getConnection(url,username,password);
                         Scanner scanner = new Scanner(System.in);
                         User user = new User(connection , scanner);
