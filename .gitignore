@@ -28,3 +28,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+# Database credentials   //This tells Git to ignore your configuration file.
+db.properties
