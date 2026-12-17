@@ -10,8 +10,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Scanner;
 
-
-
 class BankingApp {
 
         private static final String url = "jdbc:mysql://localhost:3306/banking_system";
